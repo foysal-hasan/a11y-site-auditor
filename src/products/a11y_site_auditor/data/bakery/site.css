@@ -1,0 +1,5 @@
+:root { --soft: #b08d57; }
+body { font-family: sans-serif; color: #222; background: #fffaf0; }
+.intro { color: var(--soft); }
+.card { background: #7a3b1d; color: white; padding: 1rem; }
+a:focus, button:focus { outline: none; }
