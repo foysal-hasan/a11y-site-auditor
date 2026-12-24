@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility auditor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="auditor.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>Accessibility auditor</strong>
+  <nav aria-label="Main"><a href="#new">Check a site</a><a href="#audits">Audits</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="new-view" class="page" hidden>
+  <h1 tabindex="-1">Check a site</h1>
+  <p>Upload the HTML and CSS of your site. It is checked against 26 rules based on WCAG 2.2. Nothing is fetched from the web, and scripts are not run.</p>
+  <form id="new-form" class="stack">
+    <label>Site name <input name="site" maxlength="100" required list="sites" autocomplete="off" aria-describedby="site-help"></label>
+    <datalist id="sites"></datalist>
+    <small id="site-help">Use the same name again to see what got better or worse.</small>
+    <label>HTML and CSS files, or one zip of the site's folder, up to 5 MB <input name="files" type="file" multiple accept=".html,.htm,.css,.zip" required></label>
+    <label>Page language, if pages do not say it <input name="lang" maxlength="20" placeholder="en" pattern="[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}" autocomplete="off" aria-describedby="lang-help"></label>
+    <small id="lang-help">A code such as en, bn or pt-BR. It is only used to propose a fix.</small>
+    <div class="row"><button class="main">Check</button><button id="example" type="button">Use an example</button></div>
+  </form>
+</main>
+<main id="audits-view" class="page" hidden>
+  <h1 tabindex="-1">Audits</h1>
+  <div class="scroll" tabindex="0" role="region" aria-label="Audits"><table><thead><tr><th scope="col">Site</th><th scope="col">Pages</th><th scope="col">Failures</th><th scope="col">To review</th><th scope="col">Added</th></tr></thead><tbody id="audit-list"></tbody></table></div>
+  <div class="row"><button id="older" type="button" hidden>Show older</button></div>
+</main>
+<main id="audit-view" class="page" hidden>
+  <h1 id="site" tabindex="-1"></h1>
+  <p id="verdict"></p>
+  <div id="unchecked"></div>
+  <div id="ready" hidden>
+    <nav aria-label="Parts of the audit" id="parts"><a data-part="problems">Problems</a><a data-part="people">People affected</a><a data-part="pages">Pages</a><a data-part="changes">Changes</a><a data-part="fixes">Code fixes</a></nav>
+    <div id="part"></div>
+    <p class="note" id="notice"></p>
+    <div class="row"><a class="button" id="report" download>Download report</a></div>
+  </div>
+  <div class="row"><button id="delete" type="button">Delete audit</button></div>
+</main>
+</body>
+</html>
